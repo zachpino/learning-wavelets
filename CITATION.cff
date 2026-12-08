@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: learning-wavelets
+message: If you use this code, please cite the paper below.
+type: software
+license: MIT
+repository-code: https://github.com/zachpino/learning-wavelets
+authors:
+  - family-names: Pino
+    given-names: Zach
+    affiliation: Illinois Institute of Technology
+    orcid: https://orcid.org/0009-0006-3393-264X
+  - family-names: Kim
+    given-names: Seulgi
+    affiliation: Illinois Institute of Technology
+    orcid: https://orcid.org/0009-0001-8291-0651
+preferred-citation:
+  type: article
+  title: Learning Design and Learners' Trajectories in Online Courses
+  journal: Journal of Learning Analytics
+  year: 2027
+  authors:
+    - family-names: Pino
+      given-names: Zach
+      orcid: https://orcid.org/0009-0006-3393-264X
+    - family-names: Kim
+      given-names: Seulgi
+      orcid: https://orcid.org/0009-0001-8291-0651

@@ -1,0 +1,17 @@
+{
+  "name": "learning-wavelets",
+  "version": "1.0.0",
+  "description": "Wavelet analysis of learners' activity logs: rhythms, differences between learners, and progress against a course plan.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "exports": "./src/index.js",
+  "bin": { "learning-wavelets": "bin/analyze.js" },
+  "scripts": {
+    "example": "node bin/analyze.js --data data/example",
+    "one-learner": "node examples/one-learner.js",
+    "tutorial": "node examples/tutorial.js",
+    "make-example": "node scripts/make-example.js",
+    "test": "node --test"
+  }
+}

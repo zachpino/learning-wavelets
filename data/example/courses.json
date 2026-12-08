@@ -1,0 +1,672 @@
+{
+ "course-a": {
+  "weeks": 8,
+  "items": [
+   {
+    "id": "item-001",
+    "week": 1,
+    "minutes": 10.3
+   },
+   {
+    "id": "item-002",
+    "week": 1,
+    "minutes": 8.6
+   },
+   {
+    "id": "item-003",
+    "week": 1,
+    "minutes": 9
+   },
+   {
+    "id": "item-004",
+    "week": 1,
+    "minutes": 12.3
+   },
+   {
+    "id": "item-005",
+    "week": 1,
+    "minutes": 12.6
+   },
+   {
+    "id": "item-006",
+    "week": 1,
+    "minutes": 8.4
+   },
+   {
+    "id": "item-007",
+    "week": 1,
+    "minutes": 12.6
+   },
+   {
+    "id": "item-008",
+    "week": 1,
+    "minutes": 13
+   },
+   {
+    "id": "item-009",
+    "week": 1,
+    "minutes": 9.2
+   },
+   {
+    "id": "item-010",
+    "week": 2,
+    "minutes": 5.9
+   },
+   {
+    "id": "item-011",
+    "week": 2,
+    "minutes": 44.4
+   },
+   {
+    "id": "item-012",
+    "week": 2,
+    "minutes": 12.4
+   },
+   {
+    "id": "item-013",
+    "week": 2,
+    "minutes": 5.1
+   },
+   {
+    "id": "item-014",
+    "week": 2,
+    "minutes": 4.1
+   },
+   {
+    "id": "item-015",
+    "week": 2,
+    "minutes": 2.6
+   },
+   {
+    "id": "item-016",
+    "week": 2,
+    "minutes": 8.6
+   },
+   {
+    "id": "item-017",
+    "week": 2,
+    "minutes": 6.8
+   },
+   {
+    "id": "item-018",
+    "week": 2,
+    "minutes": 9.8
+   },
+   {
+    "id": "item-019",
+    "week": 3,
+    "minutes": 13.8
+   },
+   {
+    "id": "item-020",
+    "week": 3,
+    "minutes": 16.6
+   },
+   {
+    "id": "item-021",
+    "week": 3,
+    "minutes": 12.3
+   },
+   {
+    "id": "item-022",
+    "week": 3,
+    "minutes": 12.7
+   },
+   {
+    "id": "item-023",
+    "week": 3,
+    "minutes": 13.4
+   },
+   {
+    "id": "item-024",
+    "week": 3,
+    "minutes": 3.7
+   },
+   {
+    "id": "item-025",
+    "week": 3,
+    "minutes": 8.7
+   },
+   {
+    "id": "item-026",
+    "week": 3,
+    "minutes": 33.2
+   },
+   {
+    "id": "item-027",
+    "week": 3,
+    "minutes": 7.6
+   },
+   {
+    "id": "item-028",
+    "week": 4,
+    "minutes": 9.8
+   },
+   {
+    "id": "item-029",
+    "week": 4,
+    "minutes": 12
+   },
+   {
+    "id": "item-030",
+    "week": 4,
+    "minutes": 2.8
+   },
+   {
+    "id": "item-031",
+    "week": 4,
+    "minutes": 2.1
+   },
+   {
+    "id": "item-032",
+    "week": 4,
+    "minutes": 2.9
+   },
+   {
+    "id": "item-033",
+    "week": 4,
+    "minutes": 10.1
+   },
+   {
+    "id": "item-034",
+    "week": 4,
+    "minutes": 15.9
+   },
+   {
+    "id": "item-035",
+    "week": 4,
+    "minutes": 7.7
+   },
+   {
+    "id": "item-036",
+    "week": 4,
+    "minutes": 6.8
+   },
+   {
+    "id": "item-037",
+    "week": 5,
+    "minutes": 8.6
+   },
+   {
+    "id": "item-038",
+    "week": 5,
+    "minutes": 13.8
+   },
+   {
+    "id": "item-039",
+    "week": 5,
+    "minutes": 4
+   },
+   {
+    "id": "item-040",
+    "week": 5,
+    "minutes": 13.8
+   },
+   {
+    "id": "item-041",
+    "week": 5,
+    "minutes": 10.1
+   },
+   {
+    "id": "item-042",
+    "week": 5,
+    "minutes": 5.9
+   },
+   {
+    "id": "item-043",
+    "week": 5,
+    "minutes": 2.2
+   },
+   {
+    "id": "item-044",
+    "week": 5,
+    "minutes": 9.8
+   },
+   {
+    "id": "item-045",
+    "week": 5,
+    "minutes": 14.6
+   },
+   {
+    "id": "item-046",
+    "week": 6,
+    "minutes": 15.9
+   },
+   {
+    "id": "item-047",
+    "week": 6,
+    "minutes": 5.6
+   },
+   {
+    "id": "item-048",
+    "week": 6,
+    "minutes": 15.2
+   },
+   {
+    "id": "item-049",
+    "week": 6,
+    "minutes": 4.2
+   },
+   {
+    "id": "item-050",
+    "week": 6,
+    "minutes": 57.4
+   },
+   {
+    "id": "item-051",
+    "week": 6,
+    "minutes": 15
+   },
+   {
+    "id": "item-052",
+    "week": 6,
+    "minutes": 39.3
+   },
+   {
+    "id": "item-053",
+    "week": 6,
+    "minutes": 3.3
+   },
+   {
+    "id": "item-054",
+    "week": 6,
+    "minutes": 9.9
+   },
+   {
+    "id": "item-055",
+    "week": 7,
+    "minutes": 6.2
+   },
+   {
+    "id": "item-056",
+    "week": 7,
+    "minutes": 54.5
+   },
+   {
+    "id": "item-057",
+    "week": 7,
+    "minutes": 16.6
+   },
+   {
+    "id": "item-058",
+    "week": 7,
+    "minutes": 17.8
+   },
+   {
+    "id": "item-059",
+    "week": 7,
+    "minutes": 3.9
+   },
+   {
+    "id": "item-060",
+    "week": 7,
+    "minutes": 10.6
+   },
+   {
+    "id": "item-061",
+    "week": 7,
+    "minutes": 4.4
+   },
+   {
+    "id": "item-062",
+    "week": 7,
+    "minutes": 17.7
+   },
+   {
+    "id": "item-063",
+    "week": 7,
+    "minutes": 59.1
+   },
+   {
+    "id": "item-064",
+    "week": 8,
+    "minutes": 7.4
+   },
+   {
+    "id": "item-065",
+    "week": 8,
+    "minutes": 8.4
+   },
+   {
+    "id": "item-066",
+    "week": 8,
+    "minutes": 9.5
+   },
+   {
+    "id": "item-067",
+    "week": 8,
+    "minutes": 12.8
+   },
+   {
+    "id": "item-068",
+    "week": 8,
+    "minutes": 17.5
+   },
+   {
+    "id": "item-069",
+    "week": 8,
+    "minutes": 11.7
+   },
+   {
+    "id": "item-070",
+    "week": 8,
+    "minutes": 4.6
+   },
+   {
+    "id": "item-071",
+    "week": 8,
+    "minutes": 5.1
+   },
+   {
+    "id": "item-072",
+    "week": 8,
+    "minutes": 8.6
+   }
+  ]
+ },
+ "course-b": {
+  "weeks": 8,
+  "items": [
+   {
+    "id": "item-001",
+    "week": 1,
+    "minutes": 13.5
+   },
+   {
+    "id": "item-002",
+    "week": 1,
+    "minutes": 16.9
+   },
+   {
+    "id": "item-003",
+    "week": 1,
+    "minutes": 13.2
+   },
+   {
+    "id": "item-004",
+    "week": 1,
+    "minutes": 13
+   },
+   {
+    "id": "item-005",
+    "week": 1,
+    "minutes": 4.9
+   },
+   {
+    "id": "item-006",
+    "week": 1,
+    "minutes": 12.4
+   },
+   {
+    "id": "item-007",
+    "week": 1,
+    "minutes": 2.6
+   },
+   {
+    "id": "item-008",
+    "week": 1,
+    "minutes": 12.3
+   },
+   {
+    "id": "item-009",
+    "week": 2,
+    "minutes": 8.2
+   },
+   {
+    "id": "item-010",
+    "week": 2,
+    "minutes": 5.5
+   },
+   {
+    "id": "item-011",
+    "week": 2,
+    "minutes": 9.3
+   },
+   {
+    "id": "item-012",
+    "week": 2,
+    "minutes": 10.7
+   },
+   {
+    "id": "item-013",
+    "week": 2,
+    "minutes": 49.3
+   },
+   {
+    "id": "item-014",
+    "week": 2,
+    "minutes": 5.7
+   },
+   {
+    "id": "item-015",
+    "week": 2,
+    "minutes": 29.1
+   },
+   {
+    "id": "item-016",
+    "week": 3,
+    "minutes": 12.8
+   },
+   {
+    "id": "item-017",
+    "week": 3,
+    "minutes": 15.9
+   },
+   {
+    "id": "item-018",
+    "week": 3,
+    "minutes": 7.8
+   },
+   {
+    "id": "item-019",
+    "week": 3,
+    "minutes": 17.6
+   },
+   {
+    "id": "item-020",
+    "week": 3,
+    "minutes": 4.4
+   },
+   {
+    "id": "item-021",
+    "week": 3,
+    "minutes": 8.4
+   },
+   {
+    "id": "item-022",
+    "week": 3,
+    "minutes": 6.6
+   },
+   {
+    "id": "item-023",
+    "week": 3,
+    "minutes": 12.5
+   },
+   {
+    "id": "item-024",
+    "week": 4,
+    "minutes": 5.1
+   },
+   {
+    "id": "item-025",
+    "week": 4,
+    "minutes": 7
+   },
+   {
+    "id": "item-026",
+    "week": 4,
+    "minutes": 14.5
+   },
+   {
+    "id": "item-027",
+    "week": 4,
+    "minutes": 6
+   },
+   {
+    "id": "item-028",
+    "week": 4,
+    "minutes": 4
+   },
+   {
+    "id": "item-029",
+    "week": 4,
+    "minutes": 6.6
+   },
+   {
+    "id": "item-030",
+    "week": 4,
+    "minutes": 11
+   },
+   {
+    "id": "item-031",
+    "week": 5,
+    "minutes": 39.4
+   },
+   {
+    "id": "item-032",
+    "week": 5,
+    "minutes": 5.9
+   },
+   {
+    "id": "item-033",
+    "week": 5,
+    "minutes": 8
+   },
+   {
+    "id": "item-034",
+    "week": 5,
+    "minutes": 13.8
+   },
+   {
+    "id": "item-035",
+    "week": 5,
+    "minutes": 45.8
+   },
+   {
+    "id": "item-036",
+    "week": 5,
+    "minutes": 4.2
+   },
+   {
+    "id": "item-037",
+    "week": 5,
+    "minutes": 7.2
+   },
+   {
+    "id": "item-038",
+    "week": 5,
+    "minutes": 13.1
+   },
+   {
+    "id": "item-039",
+    "week": 6,
+    "minutes": 9.3
+   },
+   {
+    "id": "item-040",
+    "week": 6,
+    "minutes": 8.9
+   },
+   {
+    "id": "item-041",
+    "week": 6,
+    "minutes": 9.4
+   },
+   {
+    "id": "item-042",
+    "week": 6,
+    "minutes": 23
+   },
+   {
+    "id": "item-043",
+    "week": 6,
+    "minutes": 11.7
+   },
+   {
+    "id": "item-044",
+    "week": 6,
+    "minutes": 8.1
+   },
+   {
+    "id": "item-045",
+    "week": 6,
+    "minutes": 9.1
+   },
+   {
+    "id": "item-046",
+    "week": 7,
+    "minutes": 6.8
+   },
+   {
+    "id": "item-047",
+    "week": 7,
+    "minutes": 4.5
+   },
+   {
+    "id": "item-048",
+    "week": 7,
+    "minutes": 6.5
+   },
+   {
+    "id": "item-049",
+    "week": 7,
+    "minutes": 7.1
+   },
+   {
+    "id": "item-050",
+    "week": 7,
+    "minutes": 16.8
+   },
+   {
+    "id": "item-051",
+    "week": 7,
+    "minutes": 3.6
+   },
+   {
+    "id": "item-052",
+    "week": 7,
+    "minutes": 2.5
+   },
+   {
+    "id": "item-053",
+    "week": 7,
+    "minutes": 9.5
+   },
+   {
+    "id": "item-054",
+    "week": 8,
+    "minutes": 9.8
+   },
+   {
+    "id": "item-055",
+    "week": 8,
+    "minutes": 14.9
+   },
+   {
+    "id": "item-056",
+    "week": 8,
+    "minutes": 17.4
+   },
+   {
+    "id": "item-057",
+    "week": 8,
+    "minutes": 12.8
+   },
+   {
+    "id": "item-058",
+    "week": 8,
+    "minutes": 12.1
+   },
+   {
+    "id": "item-059",
+    "week": 8,
+    "minutes": 8.5
+   },
+   {
+    "id": "item-060",
+    "week": 8,
+    "minutes": 37.1
+   }
+  ]
+ }
+}
