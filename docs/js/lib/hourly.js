@@ -1,4 +1,4 @@
-// The analysis of the accompanying paper, on simulated data. DOM-free.
+// The analysis of Pino & Kim, “Learning Design and Learners’ Trajectories in Online Courses”, on simulated data. DOM-free.
 //
 //  - Each learner's first 56 days (1,344 hours) from midnight of their first
 //    active day; an hour is active (1) if it contains any event, else 0.

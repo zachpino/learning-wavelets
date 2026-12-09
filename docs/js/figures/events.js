@@ -42,24 +42,14 @@ const TICKS = [];
 }
 const clock = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 
-export const EVENT_STEPS = [
-  { title: 'Events',
-    text: 'A learning platform records each action, such as opening a page or submitting an answer, with a timestamp. Each tick is one minute in which this simulated learner was active, between 18:00 and midnight on the first Monday of the course: one sitting, made of periods of about 25 minutes of work separated by short breaks.' },
-  { title: 'Count per interval',
-    text: 'Time is divided into 5-minute intervals, and the active minutes in each interval are counted. Each tick becomes one block in its interval’s stack, so every interval now holds a number from 0 to 5: the minutes of study it contains.' },
-  { title: 'The signal',
-    text: 'Written in order, one value per interval, the counts form a signal: 288 values per day at equally spaced times. Joining the values gives the signal as a curve. This is the signal analysed throughout the page.' },
-  { title: 'Eight weeks',
-    text: 'The same construction over eight weeks, one row per week. A sitting begins at about the same time every weekday evening. Weekends are free, except in weeks 4 and 8: an assessment is due on the Sunday, and the sittings are longer and continue through the weekend. The signal is approximately periodic: it repeats at intervals of one day and one week, and the deadlines add a third rhythm with a period of four weeks.' },
-  { title: 'The daily wave',
-    text: 'Replacing each value with a weighted average of the values within a few hours removes the detail of individual sittings and leaves the daily rise and fall: a wave with a period of one day. The averaging also removes the breaks within sittings, which form a shorter rhythm with a period of 30 minutes. The rest of the page describes waves of this kind and shows how to find all of them, from 30 minutes to four weeks, in the unaveraged signal.' },
-];
+// The step text is in index.html (#fig-events .steps), so the page has its full height before the
+// figure loads and links into later sections land where they point.
 const TARGETS = [[0, 0, 0, 0], [1, 0, 0, 0], [1, 1, 0, 0], [1, 1, 1, 0], [1, 1, 1, 1]];  // stack, curve, weeks, average
 
 export function initEvents(el) {
   const anim = springs(TARGETS[0], 1.2);
   let fig;
-  scrollySteps(el.closest('.scrolly'), EVENT_STEPS, (k) => { anim.set(TARGETS[k]); if (fig) fig.wake(); });
+  scrollySteps(el.closest('.scrolly'), [], (k) => { anim.set(TARGETS[k]); if (fig) fig.wake(); });
 
   fig = ptsFig(el, {
     idle: true,

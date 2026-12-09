@@ -54,7 +54,28 @@
         <div class="pts tall-l" id="events-canvas"></div>
         <figcaption class="sr-only">Construction of a signal from events, in five steps: one day of timestamped actions; the actions counted in 5-minute intervals; the counts joined as a curve; the same curve for eight weeks, one row per week; and each row averaged over a few hours, which leaves a wave with a period of one day.</figcaption>
       </figure>
-      <div class="steps"></div>
+      <div class="steps">
+        <div class="step" data-step="0">
+          <h3>Events</h3>
+          <p>A learning platform records each action, such as opening a page or submitting an answer, with a timestamp. Each tick is one minute in which this simulated learner was active, between 18:00 and midnight on the first Monday of the course: one sitting, made of periods of about 25 minutes of work separated by short breaks.</p>
+        </div>
+        <div class="step" data-step="1">
+          <h3>Count per interval</h3>
+          <p>Time is divided into 5-minute intervals, and the active minutes in each interval are counted. Each tick becomes one block in its interval’s stack, so every interval now holds a number from 0 to 5: the minutes of study it contains.</p>
+        </div>
+        <div class="step" data-step="2">
+          <h3>The signal</h3>
+          <p>Written in order, one value per interval, the counts form a signal: 288 values per day at equally spaced times. Joining the values gives the signal as a curve. This is the signal analysed throughout the page.</p>
+        </div>
+        <div class="step" data-step="3">
+          <h3>Eight weeks</h3>
+          <p>The same construction over eight weeks, one row per week. A sitting begins at about the same time every weekday evening. Weekends are free, except in weeks 4 and 8: an assessment is due on the Sunday, and the sittings are longer and continue through the weekend. The signal is approximately periodic: it repeats at intervals of one day and one week, and the deadlines add a third rhythm with a period of four weeks.</p>
+        </div>
+        <div class="step" data-step="4">
+          <h3>The daily wave</h3>
+          <p>Replacing each value with a weighted average of the values within a few hours removes the detail of individual sittings and leaves the daily rise and fall: a wave with a period of one day. The averaging also removes the breaks within sittings, which form a shorter rhythm with a period of 30 minutes. The rest of the page describes waves of this kind and shows how to find all of them, from 30 minutes to four weeks, in the unaveraged signal.</p>
+        </div>
+      </div>
     </section>
 
     <article class="prose">
@@ -559,7 +580,7 @@
 
       <h2>Further reading</h2>
       <ul class="refs">
-        <li><a href="companion.html">Wavelets in the Accompanying Paper</a>. A companion page that follows the method of the accompanying paper, one step at a time.</li>
+        <li><a href="companion.html">Learning Design and Learners’ Trajectories in Online Courses</a>. A companion page that follows the method of the paper by Zach Pino and Seulgi Kim (<em>Journal of Learning Analytics</em>), one step at a time.</li>
         <li>Torrence, C. &amp; Compo, G. P. (1998). <em>A Practical Guide to Wavelet Analysis</em>. Bulletin of the American Meteorological Society. The method used here.</li>
         <li>Jez Swanson, <a href="https://www.jezzamon.com/fourier/index.html">An Interactive Introduction to Fourier Transforms</a>.</li>
         <li>Josh Comeau, <a href="https://pudding.cool/2018/02/waveforms/">Let’s Learn About Waveforms</a>, The Pudding.</li>

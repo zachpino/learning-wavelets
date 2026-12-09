@@ -38,6 +38,7 @@ h1 { font: var(--title-weight) clamp(3rem, 9vw, 6.25rem)/1 var(--font-title); le
 .prose:first-of-type { padding-top: 3.5rem; }
 .lede { font-size: 1.4rem; line-height: 1.5; }
 h2 { font: var(--title-weight) clamp(1.9rem, 4.5vw, 2.6rem)/1.12 var(--font-title); letter-spacing: var(--title-tracking); margin: 5rem 0 1.1rem; scroll-margin-top: 4rem; }
+h3[id], h4[id] { scroll-margin-top: 4.5rem; }   /* linked headings land below the sticky section bar */
 h2 .num { display: block; font: italic 400 1.05rem/1 var(--font-ui); color: var(--wavelet); margin-bottom: .7rem; letter-spacing: 0; }
 h2 .num::before { content: "Part "; }
 h3 { font: italic var(--title-weight) 1.5rem/1.2 var(--font-title); margin: 2.5rem 0 .75rem; }
@@ -172,6 +173,7 @@ table.cmp tbody th { white-space: normal; }
   /* the figure stays above the cards, which pass under it */
   .scrolly .sticky { z-index: 3; top: calc(4rem - 6px); padding: 6px 0 12px; background: var(--bg); }
   .scrolly .sticky .cv, .scrolly .sticky .pts { height: 46vh; }
+  .scrolly .step [id] { scroll-margin-top: calc(46vh + 6rem); }   /* a linked step lands below the figure */
   .steps { padding-top: 1rem; position: relative; z-index: 2; }
   .step { margin-bottom: 45vh; opacity: 1; }
 }

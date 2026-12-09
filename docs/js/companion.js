@@ -1,4 +1,4 @@
-// Entry point of the companion page (companion.html): the accompanying paper's analysis, step by step.
+// Entry point of the companion page (companion.html): the analysis of Pino & Kim, “Learning Design and Learners’ Trajectories in Online Courses”, step by step.
 import { initHero } from './figures/basics.js';
 import { initRecord } from './figures/record.js';
 import { initChance } from './figures/chance.js';

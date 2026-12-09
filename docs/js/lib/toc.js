@@ -17,4 +17,28 @@ export function initToc() {
   };
   addEventListener('scroll', () => { if (!tocQueued) { tocQueued = true; requestAnimationFrame(markToc); } }, { passive: true });
   markToc();
+  keepHashTarget();
+}
+
+// Opened at a link such as index.html#cone, the browser jumps before figures, fonts and step cards have
+// their final size, and the target can drift. Until the reader scrolls, keep the target where the jump
+// put it (below the sticky bar), for the first few seconds while the page settles.
+function keepHashTarget() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const el = id && document.getElementById(id);
+  if (!el) return;
+  let done = false;
+  const stop = () => { done = true; };
+  for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(ev, stop, { once: true, passive: true });
+  const align = () => {
+    if (done) return;
+    const off = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    const dy = el.getBoundingClientRect().top - off;
+    if (Math.abs(dy) > 2) scrollTo({ top: scrollY + dy, behavior: 'instant' });
+  };
+  const ro = new ResizeObserver(align);
+  ro.observe(document.body);
+  addEventListener('load', align);
+  if (document.fonts) document.fonts.ready.then(align);
+  setTimeout(() => { align(); stop(); ro.disconnect(); }, 4000);
 }
