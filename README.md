@@ -4,13 +4,15 @@ Wavelet analysis of learners' activity logs. This is the analysis code for:
 
 > Pino, Z., & Kim, S. (2027). Learning design and learners' trajectories in online courses. *Journal of Learning Analytics*.
 
-Given an event log and a course design, it answers three questions about a group of learners:
+Given an event log and a course design, this repository answers three questions about a group of learners:
 
 1. **Do learners study in rhythms of their own?** Each learner's wavelet spectrum is compared with randomized copies of their own activity.
 2. **Do those rhythms differ between learners?**
 3. **How does their progress compare with the pace set by the course design?**
 
-New to the method? Read [TUTORIAL.md](TUTORIAL.md) first. It walks from a list of timestamps to a tested result, one step at a time.
+## Learn
+
+Please view the **Interactive explainer:** [Wavelets and Temporal Patterns](https://zachpino.github.io/learning-wavelets/), an introduction to wavelet analysis of activity logs, along with a [companion page](https://zachpino.github.io/learning-wavelets/companion.html) that walks through the paper's specific methods step by step.
 
 ## Quick start
 
