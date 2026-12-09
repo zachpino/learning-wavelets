@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wavelets in the Accompanying Paper</title>
+  <meta name="description" content="A companion to Wavelets and Temporal Patterns: the analysis of the accompanying paper, one step at a time, on simulated learners." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <div id="hero-canvas" class="hero-canvas" aria-hidden="true"></div>
+    <div class="hero-text">
+      <p class="kicker">A companion to <a href="index.html">Wavelets and Temporal Patterns</a></p>
+      <h1>Wavelets in the Accompanying Paper</h1>
+      <p class="dek">The analysis of the accompanying paper, one step at a time: from a learner’s record to rhythms tested against chance and progress against the plan.</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="toc" aria-label="Sections">
+      <ol>
+        <li><a href="#record">The record</a></li>
+        <li><a href="#chance">Rhythm or chance</a></li>
+        <li><a href="#many">Many learners</a></li>
+        <li><a href="#plan">The plan</a></li>
+        <li class="unnum"><a href="#conclusions">Conclusions</a></li>
+      </ol>
+    </nav>
+
+    <article class="prose">
+      <p class="lede">This page follows the method of the accompanying paper on the study rhythms of self-paced online learners.</p>
+      <p>It assumes the concepts introduced in <a href="index.html">Wavelets and Temporal Patterns</a>: <a href="index.html#signal">signals</a>, <a href="index.html#wavelets">the wavelet</a>, <a href="index.html#scalogram">the scalogram</a> and <a href="index.html#cone">the cone of influence</a>. Each section adds one step of the paper’s method. All learners on this page are simulated.</p>
+      <p>The paper analyses 569 learners who passed one of three online courses, each with eight weeks of content. It reports two groups separately, because they took the courses under different arrangements: 321 <strong>degree learners</strong>, who began with a term, and 248 <strong>non-degree learners</strong>, who began when they chose. To measure rhythms, it keeps only non-degree learners with at least 10 sittings spread over at least 21 days. A typical learner was active in about 4% of hours. The paper’s results are given here for both groups, in that order.</p>
+
+      <!-- ============================== PART 1 ============================== -->
+      <h2 id="record"><span class="num">1</span> The paper’s record</h2>
+      <p>The explainer and the paper first differ in the signal they analyse. The figure converts the explainer’s signal for a learner with its shift-rota pattern into the record that the paper analyses.</p>
+    </article>
+
+    <section class="scrolly" id="fig-record" aria-label="The paper’s record">
+      <figure class="sticky fig">
+        <div class="pts tall-l" id="record-canvas"></div>
+        <figcaption class="sr-only">Conversion of the first eight weeks of one simulated learner with a shift-rota pattern into the paper’s record, in three steps: minutes active in each 5-minute interval, one row per week; each hour coded 1 if it contains any activity and 0 otherwise; and the same hours arranged with one row per day and the hours of the day across.</figcaption>
+      </figure>
+      <div class="steps"></div>
+    </section>
+
+    <article class="prose">
+      <!-- ============================== PART 2 ============================== -->
+      <h2 id="chance"><span class="num">2</span> Rhythm or chance</h2>
+      <p>A peak in a learner’s spectrum may reflect a rhythm, or only how much and how unevenly the learner studied. The figure follows the paper from the hourly record to the learner’s spectrum, and compares the spectrum with copies of the same record in which the timing is random.</p>
+    </article>
+
+    <section class="scrolly" id="fig-chance" aria-label="Rhythm or chance">
+      <figure class="sticky fig">
+        <div class="pts tall-xl" id="chance-canvas"></div>
+        <figcaption class="sr-only">The same learner’s hourly record and its wavelet analysis, in five steps: the scalogram from 3 hours to about 10 days with the cone of influence; each row averaged over time outside the cone, giving the spectrum; the daily and multi-day bands with the largest value in each; a random-placement copy of the record and its spectrum; and the middle 90% of 200 such copies against the learner’s spectrum.</figcaption>
+      </figure>
+      <div class="steps"></div>
+    </section>
+
+    <article class="prose">
+      <details class="math">
+        <summary>Technical note: the wavelet spectrum</summary>
+        <p>The paper uses a generalized Morse wavelet (Olhede &amp; Walden, 2002) with \(\gamma = 3\) and \(\beta = 20\), defined in the frequency domain by</p>
+        <p class="eq">\[ \Psi_{\beta,\gamma}(\omega) = 2\left(\frac{e\gamma}{\beta}\right)^{\beta/\gamma} \omega^{\beta}\, e^{-\omega^{\gamma}}, \qquad \omega > 0, \]</p>
+        <p>and zero for \(\omega \le 0\). With \(\gamma = 3\) its shape is close to that of the Morlet wavelet used in the explainer. The transform is computed at 39 periods from 3 to 242 hours, six per octave (a doubling of the period). On this page the transform is normalised so that white noise has equal power at every period (Torrence &amp; Compo, 1998); as the paper notes, wavelet power then tends to grow with period. The power \(|W(P,t)|^2\) at period \(P\) and hour \(t\) is averaged over the set \(T_P\) of hours outside the cone of influence and scaled to sum to one across periods:</p>
+        <p class="eq">\[ s(P) = \frac{S(P)}{\sum_{P'} S(P')}, \qquad S(P) = \frac{1}{|T_P|} \sum_{t \in T_P} |W(P,t)|^2. \]</p>
+        <p>The cone of influence spans about 1.7 periods at each end of the window, so a 7-day period is averaged over the middle 31 days. A period is kept only if at least one full cycle lies outside the cone. The paper also computes spectra for each 28-day half, for periods up to about 5.7 days, to test whether rhythms last.</p>
+        <p>A burst is a run of active hours with at most three idle hours inside it. A random-placement copy places the learner’s bursts in random order at random, non-overlapping positions within the 1,344 hours. The paper also uses burst-shuffle copies, which keep the bursts and weekly activity levels but shuffle the order of bursts and gaps, to compare learners with one another. Neither kind of copy keeps the hour of day at which a learner studied.</p>
+      </details>
+
+      <!-- ============================== PART 3 ============================== -->
+      <h2 id="many"><span class="num">3</span> Many learners</h2>
+      <p>The paper’s first two questions concern a group: whether learners study in rhythms of their own, and how far these rhythms differ between learners. The figure places the learner of Part 2 in a simulated group and follows the paper’s tests, each of which compares every learner with copies of the learner’s own record. The group is simulated to illustrate the method; it is not fitted to the paper’s data, and its numbers are not a replication of the paper’s.</p>
+    </article>
+
+    <section class="scrolly" id="fig-many" aria-label="Many learners">
+      <figure class="sticky fig">
+        <div class="pts tall-xl" id="many-canvas"></div>
+        <figcaption class="sr-only">A simulated group of 160 learners, in five steps: every learner’s spectrum with the group mean and the mean of the copies; each learner’s largest multi-day peak, marked as larger or not larger than that of one copy of the learner; the learners whose multi-day peak is larger than the copy’s, against a second copy tested the same way; the learners whose daily and multi-day peaks are both larger, against the second copies; and the learners whose multi-day peak beat the copy, by family of that peak, beside the second copies that did so by chance.</figcaption>
+      </figure>
+      <div class="steps"></div>
+    </section>
+
+    <article class="prose">
+      <p>The paper reports the same measures for its two groups. The simulated group is not fitted to them; the table shows where its numbers lie in relation to the paper’s.</p>
+      <div class="table-wrap">
+        <table class="sig cmp" id="tbl-many">
+          <caption class="sr-only">Results of Part 3: the simulated group and the paper’s two groups</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Simulated (160)</th><th scope="col">Paper, degree (321)</th><th scope="col">Paper, non-degree (248)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Active hours of 1,344, median</th><td data-sim="active">…</td><td>56</td><td>60</td></tr>
+            <tr><th scope="row">Multi-day peak larger than the copy’s</th><td data-sim="m">…</td><td>72%</td><td>81%</td></tr>
+            <tr><th scope="row">Second copy larger than the first (chance)</th><td data-sim="m2">…</td><td>53%</td><td>51%</td></tr>
+            <tr><th scope="row">Both peaks larger than the copy’s</th><td data-sim="b">…</td><td>47%</td><td>58%</td></tr>
+            <tr><th scope="row">Both peaks, second copy (chance)</th><td data-sim="b2">…</td><td>20%</td><td>25%</td></tr>
+            <tr><th scope="row">Multi-day rhythms beyond chance (net count)</th><td data-sim="net">…</td><td>63</td><td>73</td></tr>
+            <tr><th scope="row">Most common family, net share</th><td data-sim="top">…</td><td>5.5&nbsp;days, 42%</td><td>7&nbsp;days, 36%</td></tr>
+            <tr><th scope="row">7-day family, net share</th><td data-sim="seven">…</td><td>7%</td><td>36%</td></tr>
+            <tr><th scope="row">5.5- and 7-day families merged, net share</th><td data-sim="merged">…</td><td>48%</td><td>62%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="math">
+        <summary>Technical note: the tests</summary>
+        <p>Let \(M_i\) be the largest value of learner \(i\)’s spectrum in the multi-day band (2 to 8 days), and \(M_i'\) the largest value in the same band of a random-placement copy. The learner counts as rhythmic if \(M_i > M_i'\). Both values are maxima over the same band, so if the learner’s timing played no part, each comparison would be like the toss of a fair coin. The sign test gives the probability of \(k\) or more rhythmic learners out of \(n\) under that assumption:</p>
+        <p class="eq">\[ p = \sum_{j=k}^{n} \binom{n}{j}\, 2^{-n}. \]</p>
+        <p>For multiple rhythms, the comparison is made in the daily band (18 to 32 hours) and the multi-day band. The chance rate comes from a second copy compared with the first in the same way, and the sign test is applied to the learners for whom the two outcomes differ. All tests are one-sided at the 5% level; resampling tests use 200 resamples, so their smallest possible \(p\)-value is about 0.005. The families have fixed limits of 54–66, 75–93, 97–119, 120–145 and 150–186 hours. A family’s net count is the number of learners whose largest multi-day peak beat the copy in that family, minus the number of second copies that did so; its net share is that count as a share of the net counts of all five families. A peak outside the five families belongs to no family; the figure counts these as other periods.</p>
+      </details>
+      <p>The paper adds tests that this page does not simulate. Against copies that keep each burst’s hour of day, 74% and 84% of learners still had a multi-day peak above the copy. The two halves of a learner’s window were 38% and 46% closer to each other in hour-of-day and weekday timing, and 20% and 24% closer in their spectra, than to the halves of similarly active learners. Learners’ spectra were spread 28% and 33% more widely than those of burst-shuffle copies: a difference above chance, but modest.</p>
+
+      <!-- ============================== PART 4 ============================== -->
+      <h2 id="plan"><span class="num">4</span> Progress against the plan</h2>
+      <p>The paper’s third question is answered without wavelets. It compares when learners completed the course with when the learning design planned it, and separates a learner’s own pace from the timing of the learner’s study with a second kind of copy. The learners’ progress is simulated, as in Part 3, so the numbers illustrate the method and do not replicate the paper’s.</p>
+    </article>
+
+    <section class="scrolly" id="fig-plan" aria-label="Progress against the plan">
+      <figure class="sticky fig">
+        <div class="pts tall-xl" id="plan-canvas"></div>
+        <figcaption class="sr-only">Progress through the course against the plan, in five steps: the plan’s share of the course by day; the learner’s share completed; the days between the learner and the plan at items through the course; a plan-following copy that keeps the learner’s sittings; and the progress of every learner in the simulated group.</figcaption>
+      </figure>
+      <div class="steps"></div>
+    </section>
+
+    <article class="prose">
+      <div class="table-wrap">
+        <table class="sig cmp" id="tbl-plan">
+          <caption class="sr-only">Results of Part 4: the simulated group and the paper’s two groups</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Simulated (160)</th><th scope="col">Paper, degree (321)</th><th scope="col">Paper, non-degree (248)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Days off the plan, median</th><td data-sim="off">…</td><td>9.8</td><td>5.5</td></tr>
+            <tr><th scope="row">Plan-following copy, median</th><td data-sim="offCopy">…</td><td>2.3</td><td>1.8</td></tr>
+            <tr><th scope="row">Further from the plan than the copy</th><td data-sim="further">…</td><td>100%</td><td>100%</td></tr>
+            <tr><th scope="row">Biggest week, median share of progress</th><td data-sim="week">…</td><td>29%</td><td>37%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="math">
+        <summary>Technical note: days off the plan</summary>
+        <p>Let \(p(t)\) be the share of the course’s estimated minutes that the plan has reached at time \(t\). The plan starts at the term start for degree learners and at the first active day for non-degree learners; on this page it starts at the learner’s first active day. If the learner completes item \(k\) at time \(t_k\), reaching the cumulative share \(q_k\), and the plan reaches the same share at time \(p^{-1}(q_k)\), the days off the plan over \(K\) items are</p>
+        <p class="eq">\[ D = \frac{1}{K} \sum_{k=1}^{K} \left| t_k - p^{-1}(q_k) \right|, \]</p>
+        <p>with times in days. The absolute value counts being ahead of the plan and being behind it alike. The measure counts content completed, not time spent studying. The plan-following copy keeps the learner’s sittings (on this page, its active hours) and in each completes items only up to \(p(t)\); at the last sitting it completes whatever is left. The biggest week is the largest share of the learner’s progress completed within one of the eight weeks.</p>
+      </details>
+      <p>The paper also reports that the plan’s biggest week holds 15% to 17% of the course, against a median of 29% and 37% of a learner’s progress. For 88% and 95% of learners, progress was more uneven than a steady random pace would produce. Degree learners made their last completion on a median of day 64, with 13% of their progress after week 8; non-degree learners, on day 45.</p>
+
+      <h2 id="conclusions">What the paper concludes</h2>
+      <p>The learners in the paper, all of whom passed their course, studied as a group in rhythms of their own and maintained them across the two halves of the window (<a href="#chance">Part 2</a>, <a href="#many">Part 3</a>). These rhythms differed between learners, modestly, beyond what activity and chance produce, and spread across several families: although the courses are organised by the week, 52% and 38% of the learners with a rhythm beyond chance returned at shorter intervals. Their progress departed from the planned pace by a median of 5.5 to 9.8 days, about three to four times as far as copies that kept their sittings but followed the plan (<a href="#plan">Part 4</a>).</p>
+      <p>Because these learners passed, the paper argues that departure from the plan should not by itself be read as a sign of risk, and that a learning design is better treated as a hypothesis, to be checked against the trajectories of learners who succeed. It identifies three places where the courses’ designs could be revised:</p>
+      <ul>
+        <li><strong>Uneven weeks.</strong> No week of the plan holds more than 17% of the course, while learners completed about a third of it in their most active week.</li>
+        <li><strong>Duration as a range.</strong> The plan ends on day 56, but degree learners made their last completion a median of 8 days later and non-degree learners 11 days earlier; expected duration could be stated as a range, and deadlines as windows.</li>
+        <li><strong>More than a weekly cadence.</strong> Weekly releases and reminders would not match the learners who returned at shorter intervals.</li>
+      </ul>
+      <p>For learning analytics, the paper suggests two references besides the learning design: the range of distance from the plan among learners who passed, and a learner’s own rhythm, a change in which could be tested alongside distance from the plan.</p>
+
+      <h2>Limitations</h2>
+      <ul>
+        <li><strong>The results describe groups.</strong> Most tests pool learners. Counted one at a time, 41% and 32% of the paper’s learners showed no rhythm that cleared a strict per-learner threshold.</li>
+        <li><strong>The analysis rests on choices.</strong> The 56-day window, the bands and families, the definition of a burst and the thresholds are the paper’s choices; other reasonable choices could change the results. Apart from the test of whether rhythms last, there is no correction for multiple tests.</li>
+        <li><strong>The plan is a convention.</strong> It spreads instructors’ estimated minutes evenly within each week, and the paper reports no sensitivity analysis for this convention. Days off the plan does not distinguish being ahead from being behind, and because non-degree learners finished around day 45, part of their window falls after they finished.</li>
+        <li><strong>The data are platform logs of learners who passed.</strong> They record interaction with the platform, not all study, and they do not show how learners who did not pass organised their time. Among non-degree learners, only those who spread their study over at least three weeks are included.</li>
+        <li><strong>Three courses.</strong> Rhythms and pacing may differ in courses with other norms, assessment structures and lengths.</li>
+        <li><strong>The study is observational.</strong> It describes how learners organised their time, not which patterns lead to better learning.</li>
+        <li><strong>The learners on this page are simulated.</strong> They illustrate the method; their numbers are not estimates of the paper’s.</li>
+      </ul>
+
+      <p class="colophon">Built with <a href="https://ptsjs.org/">Pts</a> and plain canvas. All computation runs in your browser. <a href="index.html">Back to the explainer</a>.</p>
+    </article>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/pts@0.12.9/dist/pts.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+  <script type="module" src="js/companion.js"></script>
+</body>
+</html>

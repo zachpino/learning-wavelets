@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wavelets and Temporal Patterns</title>
+  <meta name="description" content="An interactive introduction to wavelet analysis, from sine waves and Fourier analysis to scalograms, applied to the study records of self-paced online learners." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <!-- the whole look (fonts, colours, controls) is in theme.css; swap it to restyle -->
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <div id="hero-canvas" class="hero-canvas" aria-hidden="true"></div>
+    <div class="hero-text">
+      <p class="kicker">An interactive explainer</p>
+      <h1>Wavelets and Temporal Patterns</h1>
+      <p class="dek"><em>Wavelet</em> analysis locates periodic structure in a signal in both period and time: when a rhythm begins, how it changes and when it ends. Here it is applied to the study records of self-paced online learners.</p>
+      <p class="hint">Move your pointer across the waves ↓</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="toc" aria-label="Sections">
+      <ol>
+        <li class="unnum"><a href="#signal">Signals</a></li>
+        <li><a href="#waves">Waves</a></li>
+        <li><a href="#fourier">Fourier</a></li>
+        <li><a href="#wavelets">Wavelets</a></li>
+        <li><a href="#scalogram">Scalograms</a></li>
+        <li><a href="#scales">Time scales</a></li>
+        <li><a href="#learners">Learners</a></li>
+        <li><a href="#yours">Construct</a></li>
+      </ol>
+    </nav>
+
+    <article class="prose">
+      <p class="lede">A self-paced online course has no scheduled classes and no attendance register. Some learners study at the same time every week, some stop for a month and then resume, and some disengage so gradually that the change is easy to miss.</p>
+      <p>Each session leaves timestamps, which can be converted into a <strong>signal</strong>. This page develops the methods for analysing such signals in stages: sine waves, Fourier analysis, and then the <strong>wavelet</strong> transform. The final sections use the wavelet <strong>scalogram</strong> to describe individual learners’ study patterns.</p>
+      <p>No mathematical background is assumed; formal definitions are given in optional notes. All figures are interactive. By the end of the page, a reader should be able to read a learner’s scalogram for a stable routine, a change of routine, an absence followed by a return, and a routine that gradually breaks down.</p>
+
+      <!-- ============================== SIGNALS ============================== -->
+      <h2 id="signal">From events to a signal</h2>
+      <p>A learning platform does not record a signal directly. It records <strong>events</strong>: timestamped actions such as opening a page or submitting an answer. The methods on this page require a <strong>signal</strong>: one value for each of a series of equally spaced intervals. The figure constructs the signal used throughout the page from the simulated event log of one learner, who reappears in Parts 5 and 6, and shows the wave it contains.</p>
+    </article>
+
+    <section class="scrolly" id="fig-events" aria-label="From events to a signal">
+      <figure class="sticky fig">
+        <div class="pts tall-l" id="events-canvas"></div>
+        <figcaption class="sr-only">Construction of a signal from events, in five steps: one day of timestamped actions; the actions counted in 5-minute intervals; the counts joined as a curve; the same curve for eight weeks, one row per week; and each row averaged over a few hours, which leaves a wave with a period of one day.</figcaption>
+      </figure>
+      <div class="steps"></div>
+    </section>
+
+    <article class="prose">
+      <!-- ============================== PART 1 ============================== -->
+      <h2 id="waves"><span class="num">1</span> Sine waves</h2>
+      <p>The opening section ended in a wave with a period of one day. The simplest wave of this kind is the <strong>sine wave</strong>. It is described by three quantities:</p>
+      <ul>
+        <li><strong>Amplitude</strong>: the height of the oscillation. In study data it measures how strongly activity rises and falls over the cycle, not how much the learner studies: a learner who studies at the same hour every day has a large daily amplitude, and one who studies as much at scattered hours has a small one.</li>
+        <li><strong>Period</strong>: the duration of one cycle: 1 day for the daily wave, 7 days for a weekly routine, 4 weeks for the deadline cycle of the opening learner. <em>Frequency</em> is its reciprocal, the number of cycles per unit time.</li>
+        <li><strong>Phase</strong>: the position in the cycle at a reference time. Two learners who both study daily, one at 7 am and one at 7:30 pm, have the same period and different phases.</li>
+      </ul>
+    </article>
+
+    <figure class="fig" id="fig-wave">
+      <div class="pts tall-s" id="wave-canvas"></div>
+      <div class="controls">
+        <label>Amplitude <input type="range" id="wave-amp" min="0.1" max="1" step="0.01" value="0.7" /><output for="wave-amp"></output></label>
+        <label>Period <input type="range" id="wave-period" min="0.25" max="2" step="0.01" value="1" /><output for="wave-period"></output></label>
+        <label>Phase <input type="range" id="wave-phase" min="0" max="1" step="0.01" value="0" /><output for="wave-phase"></output></label>
+      </div>
+      <figcaption class="sr-only">A sine wave drawn as the height of a dot going round a circle, with sliders for amplitude, period and phase.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <p>A sine wave is the height of a point moving uniformly around a circle (left); one revolution is one period. This circular representation is used again below.</p>
+
+      <h2 id="fourier"><span class="num">2</span> Fourier analysis</h2>
+      <p>In 1807 Joseph Fourier proposed that <em>any</em> periodic signal, including one with discontinuities, can be expressed as a sum of sine waves with suitable amplitudes and phases. The <strong>sum</strong> of several waves is the wave obtained by adding their heights at each moment: where two waves are both above zero they reinforce each other, and where one is above and the other below they partly cancel. The figure approximates a square wave in this way. Increase <em>Waves added</em> to see the sum approach the target.</p>
+    </article>
+
+    <figure class="fig wide" id="fig-sum">
+      <div class="pts tall-m" id="sum-canvas"></div>
+      <div class="controls">
+        <label>Waves added <input type="range" id="sum-n" min="1" max="25" step="1" value="1" /><output for="sum-n"></output></label>
+        <label>Target
+          <select id="sum-target">
+            <option value="square">Square</option>
+            <option value="saw">Sawtooth</option>
+            <option value="pulse">Pulse</option>
+          </select>
+        </label>
+      </div>
+      <figcaption>Left: the individual sine waves, largest at the top; the most recent is <span class="sw wavelet">highlighted</span>. Right: their sum (solid) and the target (dashed).</figcaption>
+    </figure>
+
+    <article class="prose">
+      <p>Select the pulse target. A single brief spike, such as one login, requires many sine waves, all reaching their crests at the location of the spike. This property becomes important in Part 4.</p>
+      <p>Fourier analysis also works in the opposite direction: given a signal, it identifies <em>which</em> periodic components it contains. Sections 2.1 to 2.5 show how. Their signals are measured in <strong>ticks</strong>: one tick is one interval of the signal, such as one 5-minute interval of study data.</p>
+
+      <h3>2.1 Wrapping a signal around a circle</h3>
+      <p>The signal below consists of six pulses spaced 30 ticks apart. Wrap it around a circle so that every 30 ticks completes one revolution. Because the spacing equals the circumference, every pulse falls at the same angle. When the circumference matches the period of the signal, the signal concentrates at one point on the circle.</p>
+    </article>
+
+    <figure class="fig" id="fig-wrap">
+      <div class="pts tall-l" id="wrap-canvas"></div>
+      <div class="controls">
+        <button type="button" id="wrap-play" class="btn">▶ Wrap</button>
+        <label>Wrap <input type="range" id="wrap-amt" min="0" max="1" step="0.01" value="0" /><output for="wrap-amt"></output></label>
+      </div>
+    </figure>
+
+    <article class="prose">
+      <h3>2.2 Comparison with a test wave</h3>
+      <p>The same comparison can be made without the circle. A <span class="sw wavelet">test wave</span> is compared with the signal at each moment. It begins at a crest on the left edge, aligned with the first pulse, and the slider sets its period.</p>
+      <p>The dashed lines mark the mean of each. Where both are above their mean, or both below, they <span class="sw pos">agree</span>, drawn above the axis. Where one is above and the other below, they <span class="sw neg">disagree</span>, drawn below it. Total agreement minus total disagreement is the <strong>match score</strong>. The same score is used for wavelets in Part 3 and for every point of a scalogram in Part 4. Adjust the test-wave period to maximise it.</p>
+    </article>
+
+    <figure class="fig wide" id="fig-dial">
+      <div class="pts tall-l" id="dial-canvas"></div>
+      <div class="controls">
+        <label>Test-wave period <input type="range" id="dial-len" min="20" max="80" step="0.5" value="40" /><output for="dial-len"></output></label>
+      </div>
+    </figure>
+
+    <article class="prose">
+      <p>At 40 ticks some pulses coincide with crests and others with troughs, so agreement and disagreement cancel. At 30 ticks every pulse coincides with a crest, and the score is high.</p>
+
+      <h3>2.3 Scanning all periods</h3>
+      <p>Computing the match score for every test-wave period produces a curve with a single large peak at 30 ticks, the period of the signal.</p>
+    </article>
+
+    <figure class="fig wide" id="fig-try">
+      <div class="pts tall-l" id="try-canvas"></div>
+      <div class="controls">
+        <button type="button" id="try-play" class="btn" aria-pressed="false">▶ Sweep</button>
+        <button type="button" id="try-reset" class="btn">Clear curve</button>
+        <label>Test-wave period <input type="range" id="try-len" min="20" max="80" step="0.1" value="20" /><output for="try-len"></output></label>
+        <label>Test-wave start <input type="range" id="try-phase" min="0" max="0.5" step="0.01" value="0" /><output for="try-phase"></output></label>
+      </div>
+    </figure>
+
+    <article class="prose">
+      <p>So far the test wave has begun at a crest aligned with the first pulse. Draw the curve and then move <em>Test-wave start</em> to delay it. At a quarter cycle the crests fall midway between the pulses and the score at 30 drops to zero; at half a cycle every pulse meets a trough and the score is negative. The match score depends on where the test wave starts.</p>
+      <p>The Fourier transform removes this dependence. At each period it also tests a copy of the test wave shifted by a quarter cycle, and combines the two scores into the score for the best starting point (the dashed curve), which the slider does not change. That starting point is the <strong>phase</strong> of the rhythm. To determine whether a rhythm is present and what its period is, the phase can be disregarded.</p>
+
+      <h3>2.4 Components that are not visible</h3>
+      <p>Real signals rarely consist of clean pulses. The signal below is the sum of two sine waves, neither of which is apparent by inspection. Sweep the test wave across all periods: wherever its period matches a component, the score peaks. Press <em>Show components</em> to check.</p>
+    </article>
+
+    <figure class="fig wide" id="fig-mix">
+      <div class="pts tall-l" id="mix-canvas"></div>
+      <div class="controls">
+        <button type="button" id="mix-play" class="btn" aria-pressed="false">▶ Sweep</button>
+        <button type="button" id="mix-reveal" class="btn" aria-pressed="false">Show components</button>
+        <label>Test-wave period <input type="range" id="mix-len" min="15" max="100" step="0.25" value="15" /><output for="mix-len"></output></label>
+      </div>
+    </figure>
+
+    <article class="prose">
+      <p>This curve, a score for every period, is the <strong>spectrum</strong>.</p>
+
+      <h3>2.5 Harmonics</h3>
+      <p>A signal that repeats every 30 ticks also repeats every 60, 90, 120 ticks and so on. On a 60-tick circle, however, the pulses fall into <em>two</em> clusters on opposite sides, which cancel, so the score at 60 is zero.</p>
+      <p>Shorter periods behave differently. On a 15-tick circle every pulse still falls at the same angle, after two revolutions instead of one; on a 10-tick circle, after three. A sharp 30-tick rhythm therefore also scores at 15 and 10 ticks. These smaller peaks are <strong>harmonics</strong>. Sharper pulses produce stronger harmonics, for the same reason that a single pulse required many sine waves. In a scalogram, harmonics appear as fainter bands <em>below</em> the fundamental, at one half and one third of its period: the 4-week deadline cycle of the opening learner has one at 2 weeks (Part 6).</p>
+    </article>
+
+    <figure class="fig wide" id="fig-echo">
+      <div class="pts tall-l" id="echo-canvas"></div>
+      <div class="controls">
+        <span class="seg" role="radiogroup" aria-label="Ticks per turn">
+          <button type="button" class="seg-btn" role="radio" aria-checked="true" data-turn="30">30 ticks</button>
+          <button type="button" class="seg-btn" role="radio" aria-checked="false" data-turn="60">60</button>
+          <button type="button" class="seg-btn" role="radio" aria-checked="false" data-turn="15">15</button>
+          <button type="button" class="seg-btn" role="radio" aria-checked="false" data-turn="10">10</button>
+        </span>
+        <button type="button" id="echo-play" class="btn">▶ Wrap</button>
+        <label>Wrap <input type="range" id="echo-amt" min="0" max="1" step="0.01" value="0" /><output for="echo-amt"></output></label>
+      </div>
+    </figure>
+
+    <article class="prose">
+      <h3>The Fourier transform</h3>
+      <p>Sections 2.2 to 2.4 together are the <strong>Fourier transform</strong>. At each period it returns two numbers: an <strong>amplitude</strong>, measured by the score for the best starting point, which gives the strength of that period, and a <strong>phase</strong>, that starting point. It also returns the signal’s average level. The spectrum is a plot of the amplitudes. The figure applies the transform to the signal from 2.4 and checks the result: the average level plus one sine wave for each peak, with the amplitude and phase returned, rebuilds the signal.</p>
+    </article>
+
+    <figure class="fig wide" id="fig-ft">
+      <div class="pts tall-l" id="ft-canvas"></div>
+      <div class="controls">
+        <button type="button" id="ft-add" class="btn">▶ Add the average</button>
+        <label>Components added <input type="range" id="ft-n" min="0" max="3" step="1" value="0" /><output for="ft-n"></output></label>
+      </div>
+      <figcaption class="sr-only">The signal from 2.4, its Fourier transform with peaks at periods 30 and 70, and the three components the transform returns: the average level and two sine waves. Adding the components one at a time rebuilds the signal exactly.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <p>Two sine waves suffice here because the signal was built from two. Most signals have strength at many periods, as the square wave and the single pulse at the start of this part did.</p>
+
+      <details class="math">
+        <summary>Mathematical note: the Fourier transform</summary>
+        <p>For a test period \(P\), multiply the signal (with its mean removed) by a test wave and integrate over time. Above, the test wave was fixed to begin at a crest on the left edge. The transform itself uses a cosine and a sine together, which covers every phase at once; the pair combines into the complex exponential \(e^{-2\pi i t/P}\):</p>
+        <p class="eq">\[ \hat{x}(P) = \frac{1}{T}\int_0^T x(t)\, e^{-2\pi i\, t / P}\, dt \]</p>
+        <p>The match score is \(|\hat{x}(P)|\) and the phase is its argument; the amplitude of the component is \(2|\hat{x}(P)|\). The circle in 2.1 depicts this formula directly: \(e^{-2\pi i t/P}\) traces the unit circle once every \(P\) ticks. Synthesis reverses the transform: with average level \(\bar{x}\), amplitudes \(A_k\) and phases \(\varphi_k\) at periods \(P_k\),</p>
+        <p class="eq">\[ x(t) = \bar{x} + \sum_k A_k \cos\!\left(\frac{2\pi t}{P_k} + \varphi_k\right) \]</p>
+      </details>
+
+      <h3>The limitation of the Fourier transform</h3>
+      <p>The test wave spans the <em>entire</em> signal, and the score sums over all times. The spectrum therefore shows <em>which</em> periods are present but not <em>when</em> they occur.</p>
+      <p>In signal <span class="sw signal">A</span> below, a slow rhythm is followed by a fast one. Signal <span class="sw ink">B</span> is A reversed in time. Their temporal structure is opposite, yet their spectra are identical.</p>
+    </article>
+
+    <figure class="fig wide" id="fig-blind">
+      <canvas class="cv tall-m" id="blind-canvas" role="img" aria-label="Two signals, A slow-then-fast and B fast-then-slow, with identical spectra plotted on top of each other."></canvas>
+      <figcaption>Left: signal A (slow then fast) and signal B (fast then slow). Right: their spectra, overlaid; they are identical.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <p>For study data this is a serious limitation. Weekly study followed by monthly study indicates disengagement; the reverse indicates increasing engagement. The analysis must resolve both period and time.</p>
+
+      <!-- ============================== PART 2 ============================== -->
+      <h2 id="wavelets"><span class="num">3</span> The wavelet</h2>
+      <p>The sine waves of Fourier analysis extend indefinitely. A <strong>wavelet</strong> is a brief oscillation that grows, oscillates a few times and decays to zero. Because it is confined to a short interval, it measures the signal locally in time.</p>
+      <p>This page uses the <strong>Morlet wavelet</strong>, a sine wave multiplied by a Gaussian envelope. It has two parameters:</p>
+      <ul>
+        <li><strong>Scale</strong> stretches or compresses it. A compressed wavelet responds to short periods and a stretched one to long periods. The shape is preserved, so the number of oscillations is constant, and the period a wavelet responds to is proportional to its scale. The figures below therefore label each wavelet by that period.</li>
+        <li><strong>Position</strong> sets the time being examined.</li>
+      </ul>
+    </article>
+
+    <figure class="fig" id="fig-wavelet">
+      <div class="pts tall-s" id="wavelet-canvas"></div>
+      <div class="controls">
+        <label>Scale <input type="range" id="wl-scale" min="0.3" max="2.5" step="0.01" value="1" /><output for="wl-scale"></output></label>
+        <label>Position <input type="range" id="wl-shift" min="0.1" max="0.9" step="0.005" value="0.5" /><output for="wl-shift"></output></label>
+      </div>
+      <figcaption>A Morlet wavelet (solid) within its Gaussian envelope, with an unbounded sine wave of the same period (faint) behind it.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <h3>Comparison at each position</h3>
+      <p>To apply the wavelet, place it over signal A at one position and multiply the two point by point. As in 2.2, the signal is measured from its mean, and the mean of the wavelet is zero. Where both lie on the same side they <span class="sw pos">agree</span> and the product is positive, drawn above the axis; where they lie on opposite sides they <span class="sw neg">disagree</span> and the product is negative, drawn below it. The sum of the products is the match score of 2.2, computed over the short interval the wavelet covers: large where the signal contains a rhythm matching the wavelet at that position, and close to zero where it does not.</p>
+      <p>Repeating this at every position gives the match score as a curve over time (lower panel).</p>
+    </article>
+
+    <figure class="fig wide" id="fig-slide">
+      <div class="pts tall-l" id="slide-canvas"></div>
+      <div class="controls">
+        <button type="button" id="slide-play" class="btn" aria-pressed="true">❚❚ Pause</button>
+        <label>Position <input type="range" id="slide-pos" min="0" max="1" step="0.001" value="0.1" /><output for="slide-pos"></output></label>
+        <label>Wavelet period <input type="range" id="slide-scale" min="12" max="80" step="1" value="60" /><output for="slide-scale"></output></label>
+      </div>
+      <figcaption>Lower panel: the match score at each position (thin) and the score for the best starting point (thick), as in 2.3.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <p>At a period of 60 ticks the wavelet matches the <em>slow</em> half of the signal and responds little to the fast half. At a period of about 20 ticks the response moves to the second half. The result now locates the rhythm in time as well as in period.</p>
+      <details class="math">
+        <summary>Mathematical note: the two curves</summary>
+        <p>The match score oscillates because the wavelet moves in and out of phase with the signal. As in Fourier analysis, the Morlet wavelet is therefore paired with a copy shifted by a quarter cycle (a cosine and a sine under the same envelope). Together they give the score for the best starting point, the <em>magnitude</em> of the response, shown by the thick line. Formally, the wavelet is complex:</p>
+        <p class="eq">\[ \psi(t) = \pi^{-1/4}\, e^{i\omega_0 t}\, e^{-t^2/2}, \qquad \omega_0 = 6 \]</p>
+        <p>The match at scale \(s\) and position \(b\) is the <em>continuous wavelet transform</em>:</p>
+        <p class="eq">\[ W(s,b) = \frac{1}{\sqrt{s}} \int x(t)\, \overline{\psi}\!\left(\frac{t-b}{s}\right) dt \]</p>
+        <p>and the scalogram plots the power \(|W(s,b)|^2\).</p>
+      </details>
+
+      <h2 id="scalogram"><span class="num">4</span> The scalogram</h2>
+      <p>The lower curve gives the match score for <em>one</em> period at each time. Repeating the computation for many periods, from very short to very long, gives one such curve per period. Each is drawn as a row of colour, <span class="sw cm-lo">pale</span> for a low score and <span class="sw cm-hi">deep</span> for a high one, with short periods at the bottom and long periods at the top. The period axis is <strong>logarithmic</strong>: each doubling of the period occupies the same height, so 10 to 20 ticks takes as much space as 100 to 200. Part 5 shows why this is necessary.</p>
+      <p>The resulting image is a <strong>scalogram</strong>.</p>
+    </article>
+
+    <figure class="fig wide" id="fig-stack">
+      <canvas class="cv tall-l" id="stack-canvas" tabindex="0" role="img" aria-label="Scalogram of signal A being built row by row."></canvas>
+      <div class="controls">
+        <button type="button" id="stack-play" class="btn">▶ Build</button>
+        <label>Rows built <input type="range" id="stack-rows" min="0" max="64" step="1" value="0" /><output for="stack-rows"></output></label>
+        <span class="seg" role="radiogroup" aria-label="Signal">
+          <button type="button" class="seg-btn" role="radio" aria-checked="true" data-sig="A">Signal A</button>
+          <button type="button" class="seg-btn" role="radio" aria-checked="false" data-sig="B">Signal B</button>
+        </span>
+      </div>
+      <figcaption>Hover or use the arrow keys to see which wavelet produced each spot.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <p>Switch between signals A and B. Their spectra were identical; their scalograms are mirror images. The scalogram retains the timing information that the spectrum discards.</p>
+
+      <h3>Reading a scalogram</h3>
+      <p>A scalogram is composed of a small number of characteristic features, introduced in the examples below.</p>
+    </article>
+
+    <section class="scrolly" id="fig-read" aria-label="How to read a scalogram">
+      <figure class="sticky fig">
+        <canvas class="cv tall-xl" id="read-canvas" role="img" aria-label="A teaching scalogram that changes as you scroll."></canvas>
+        <figcaption id="read-desc" class="sr-only"></figcaption>
+      </figure>
+      <div class="steps">
+        <div class="step" data-step="0">
+          <h4>A steady rhythm: a horizontal band</h4>
+          <p>This signal repeats every 25 ticks throughout. The scalogram shows a single band at the 25-tick row across its full width. A <strong>horizontal band</strong> indicates a rhythm present throughout; its <strong>vertical position</strong> gives the period.</p>
+        </div>
+        <div class="step" data-step="1">
+          <h4>A transient rhythm: a localised patch</h4>
+          <p>A 10-tick rhythm (<span class="sw wavelet">highlighted</span> in the strip above) is added that begins partway through and then stops. It appears as a <strong>localised patch</strong> low in the scalogram, with a clear start and end. The Fourier spectrum would attribute it to the whole signal.</p>
+        </div>
+        <div class="step" data-step="2">
+          <h4>An accelerating rhythm: a sloping band</h4>
+          <p>A slow rhythm that gradually becomes faster is added (<span class="sw wavelet">highlighted</span> in the strip). Its band <strong>slopes downward</strong> over time, towards shorter periods. A sloping band indicates a changing rhythm.</p>
+        </div>
+        <div class="step" data-step="3">
+          <h4>A sudden event: a vertical streak</h4>
+          <p>A single sharp spike (<span class="sw wavelet">highlighted</span>) briefly matches wavelets at <em>every</em> scale, just as the pulse in Part 2 required sine waves of every period. It appears as a <strong>vertical streak</strong>, narrow at the bottom and wider at the top, because long wavelets have poorer time resolution.</p>
+        </div>
+        <div class="step" data-step="4">
+          <h4>Inactivity: a vertical gap</h4>
+          <p>The signal is then inactive for an interval (shaded). Every row weakens at once, producing a <strong>gap</strong> across the whole scalogram. For a learner this is an absence; activity after the gap indicates a return. A long gap can also raise the score at long periods, because its two edges, an end and a start, match wavelets whose period is comparable to its length: in the break-and-return pattern of Part 6, a six-week absence leaves a patch near 4 weeks while every shorter row is pale. This final signal contains all five features: band, patch, sloping band, streak and gap.</p>
+        </div>
+        <div class="step" data-step="5">
+          <h4 id="cone">Edge effects: the cone of influence</h4>
+          <p>Each value is computed from a wavelet centred at that time, and the wavelet requires signal on <em>both</em> sides. Two wavelets are drawn on the scalogram, each at the height of its period and both centred just after the start. The short one (<span class="sw wavelet">highlighted</span>) lies within the data, so its value is reliable. The long one extends before the start (dashed), where there is no signal, so its value rests on an incomplete comparison.</p>
+          <p>Longer periods require longer wavelets, so the affected region extends further from each edge in higher rows, forming a cone. The shaded region is the <strong>cone of influence</strong>. Values inside it, particularly long periods near the start and end, should be interpreted with caution.</p>
+        </div>
+      </div>
+    </section>
+
+    <article class="prose">
+      <p>These are the features used in the rest of this page: bands, patches, sloping bands, streaks, gaps and the cone of influence.</p>
+
+      <h3>Exercise: an unlabelled scalogram</h3>
+      <p>The scalogram below has no annotations. Select the features it contains, then check the selection.</p>
+    </article>
+
+    <figure class="fig wide" id="fig-check">
+      <canvas class="cv tall-l" id="check-canvas" role="img" aria-label="An unlabelled scalogram for the exercise. The answer is given in text after the selection is checked."></canvas>
+      <div class="controls">
+        <span class="seg" role="group" aria-label="Features present">
+          <button type="button" class="seg-btn" aria-pressed="false" data-feature="band">Horizontal band</button>
+          <button type="button" class="seg-btn" aria-pressed="false" data-feature="patch">Localised patch</button>
+          <button type="button" class="seg-btn" aria-pressed="false" data-feature="slope">Sloping band</button>
+          <button type="button" class="seg-btn" aria-pressed="false" data-feature="streak">Vertical streak</button>
+          <button type="button" class="seg-btn" aria-pressed="false" data-feature="gap">Gap</button>
+        </span>
+        <button type="button" class="btn" id="check-go">Check</button>
+      </div>
+      <ul class="check-result" id="check-result" aria-live="polite" hidden></ul>
+    </figure>
+
+    <article class="prose">
+
+      <!-- ============================== PART 5 ============================== -->
+      <h2 id="scales"><span class="num">5</span> Nested time scales</h2>
+      <p>A rhythm is visible only at an appropriate time scale. Over a few hours, a learner’s pattern within a sitting is visible; over a few days, the time of day at which they study; over weeks, a weekly routine; over months, a monthly one.</p>
+      <p>Most learners show several such rhythms at once, nested within one another. The figure returns to the learner of the opening section and examines all 26 weeks of the record at successively finer time scales.</p>
+    </article>
+
+    <section class="scrolly" id="fig-scales" aria-label="One learner at four zoom levels">
+      <figure class="sticky fig">
+        <canvas class="cv tall-xl" id="scales-canvas" role="img" aria-label="One learner’s study time at four zoom levels: 26 weeks, 4 weeks, 1 week and one evening, each showing a different rhythm, then all four periods on a linear and a logarithmic axis."></canvas>
+      </figure>
+      <div class="steps">
+        <div class="step" data-step="0">
+          <h4>Months: the deadline cycle</h4>
+          <p>All 26 weeks, one bar per day. Every four weeks there is a run of long study days before an assessment deadline: a rhythm with a <strong>4-week</strong> period.</p>
+        </div>
+        <div class="step" data-step="1">
+          <h4>Weeks: the calendar cycle</h4>
+          <p>The shaded four weeks, enlarged. A finer pattern appears: five days of study and two without. Weekends are empty except immediately before a deadline. This is a <strong>1-week</strong> rhythm.</p>
+        </div>
+        <div class="step" data-step="2">
+          <h4>Days: time of day</h4>
+          <p>One week, enlarged, now resolving the time of day. Each study day contains one block, beginning at about 7:30 pm. This is a <strong>1-day</strong> rhythm. At the scale of the whole course, each block appeared as a single bar.</p>
+        </div>
+        <div class="step" data-step="3">
+          <h4>Minutes: work and breaks</h4>
+          <p>One evening, enlarged. The apparently continuous block consists of 25-minute periods of work separated by 5-minute breaks: a rhythm with a <strong>30-minute</strong> period, not visible at any of the coarser scales.</p>
+        </div>
+        <div class="step" data-step="4">
+          <h4>All four periods on a linear axis</h4>
+          <p>On a linear axis from zero to 8 weeks, the 4-week period lies in the middle, the weekly period near the start, and the daily and 30-minute periods almost coincide at zero. One day occupies less than 2% of the axis.</p>
+        </div>
+        <div class="step" data-step="5">
+          <h4>A logarithmic axis</h4>
+          <p>On a <strong>logarithmic scale</strong>, each doubling of the period occupies the same length: 20 to 40 minutes takes as much space as 1 to 2 weeks. The four periods are then clearly separated.</p>
+          <p>The scalograms in Part 4 used this axis, and all subsequent scalograms do, so each of the four time scales appears as a band in a single image.</p>
+        </div>
+      </div>
+    </section>
+
+    <article class="prose">
+      <p>Real learners’ rhythms are rarely this regular. They start, stop, drift and change period, which is what the scalogram is designed to show.</p>
+
+      <!-- ============================== PART 6 ============================== -->
+      <h2 id="learners"><span class="num">6</span> Rhythms in study records</h2>
+      <p>Consider a self-paced online course lasting 26 weeks, with no live classes and no fixed schedule. The platform records each learner’s activity to the minute. As in the opening section, the signal is the number of minutes active in each 5-minute interval: 52,416 values per learner.</p>
+      <p>At this resolution every time scale from Part 5 is represented: work and breaks within a sitting, the time of <strong>day</strong>, the day of the <strong>week</strong>, <strong>fortnightly</strong> work rotas and course <strong>deadlines</strong>.</p>
+      <p>A single period can be tested with the method of 2.1 in a different layout: the one used for eight weeks in the opening section. Instead of wrapping the record around a circle, cut it into consecutive pieces of equal length and stack them. Each row below is one piece, with time running across, and the rows run from top to bottom through the course. If the learner has a rhythm whose period equals the piece length, activity falls at the same place in every row and forms a vertical stripe. If the pieces are slightly too short or too long, the stripe slopes.</p>
+      <p class="data-note" id="data-note" hidden></p>
+    </article>
+
+    <figure class="fig wide" id="fig-fold">
+      <div class="pts tall-l" id="fold-canvas"></div>
+      <div class="controls">
+        <label>Pattern <select id="fold-learner"></select></label>
+        <span class="seg" role="group" aria-label="Piece length">
+          <button type="button" class="seg-btn" data-fold="24" aria-pressed="true">1 day</button>
+          <button type="button" class="seg-btn" data-fold="168">1 week</button>
+          <button type="button" class="seg-btn" data-fold="336">2 weeks</button>
+          <button type="button" class="seg-btn" data-fold="672">4 weeks</button>
+        </span>
+        <label>Piece length <input type="range" id="fold-len" min="0" max="1000" step="1" value="48" /><output for="fold-len"></output></label>
+      </div>
+      <figcaption id="fold-desc"></figcaption>
+    </figure>
+
+    <article class="prose">
+      <p>Each simulated learner follows a common study pattern. Suggested settings:</p>
+      <ul>
+        <li><strong>Regular practice</strong>, 1-day pieces: a stripe at about 7:30 pm, with longer sittings in the runs before each deadline. At 23 hours the stripe slopes, because each sitting falls an hour later in its piece. With 1-week pieces there are five weekday stripes, and weekend sittings in every fourth row; with 4-week pieces every row matches.</li>
+        <li><strong>Fading routine</strong>, 1-day pieces: a sharp stripe at 9 pm for four weeks. It then bends to the right as sessions move later (a few pass midnight and reappear at the left) and breaks up before the last login in week 11. Logins continue after the routine has ended.</li>
+        <li><strong>Changed routine</strong>, 1-day pieces: two thin stripes at commuting times, about 7:40 am and 5:50 pm. They stop in week 14 and are replaced by one long Sunday-afternoon block each week.</li>
+        <li><strong>Growing interest</strong>, 1-day pieces: scattered marks at first; a stripe then forms at 7 pm and thickens towards the end of the course.</li>
+        <li><strong>Break and return</strong>, 1-week pieces: one Sunday-afternoon stripe, six empty rows, then five short weekday stripes at 6:30 am.</li>
+        <li><strong>Shift rota</strong>, 1-week pieces: rows alternate between weekday evenings and early afternoons, reflecting day-shift and night-shift weeks. With 2-week pieces every row matches.</li>
+        <li><strong>Cramming</strong>, 4-week pieces: late-night sessions before each deadline align at the right-hand end of every row; to their left there are only occasional check-ins and weekend videos.</li>
+        <li><strong>Spaced review</strong>, 4-week pieces: the same staircase in every row, dense at the start of each unit and sparser to the right.</li>
+      </ul>
+      <p>Summing each row over all 26 weeks, as the Fourier transform does, would merge the two habits of the changed routine. This layout preserves time from top to bottom, so the end of one habit and the start of the other are both visible.</p>
+
+      <h3>Scalograms of the eight patterns</h3>
+      <p>Cutting the record into pieces tests one period at a time, and only the correct period produces horizontal stripes. A scalogram tests all periods, from 20 minutes to 8 weeks on a logarithmic scale, and retains their timing. Each pattern below is shown in two aligned panels: activity above and the scalogram below. Dashed lines mark three reference periods: <strong>1 hour</strong>, <strong>1 day</strong> and <strong>1 week</strong>.</p>
+      <p>Colour shows how much more regular the activity is at each period than it would be if the same sittings were placed at random times. Deep colour therefore indicates a regular rhythm, not a large amount of study. Short periods require zooming in: the full-course view does not resolve periods under a day, whereas the one-week and one-day views resolve minutes.</p>
+      <p>The first pattern is described in full as a worked example. For the others the description is hidden: before revealing it, identify the features from Part 4 that the scalogram contains, and the period of each.</p>
+    </article>
+
+    <figure class="fig wide" id="fig-learners">
+      <div class="tabs" role="tablist" aria-label="Study patterns" id="learner-tabs"></div>
+      <div class="learner-grid">
+        <canvas class="cv tall-xl" id="learner-canvas" tabindex="0" role="img" aria-label=""></canvas>
+        <div class="learner-card" aria-live="polite">
+          <h4 id="learner-name"></h4>
+          <p class="tagline" id="learner-tagline"></p>
+          <p class="learner-prompt" id="learner-prompt"></p>
+          <p id="learner-read"></p>
+          <button type="button" class="btn" id="learner-reveal">Show the description</button>
+        </div>
+      </div>
+      <div class="controls">
+        <span class="seg" role="radiogroup" aria-label="Zoom">
+          <button type="button" class="seg-btn" role="radio" aria-checked="true" data-span="all">26 weeks</button>
+          <button type="button" class="seg-btn" role="radio" aria-checked="false" data-span="month">4 weeks</button>
+          <button type="button" class="seg-btn" role="radio" aria-checked="false" data-span="week">1 week</button>
+          <button type="button" class="seg-btn" role="radio" aria-checked="false" data-span="day">1 day</button>
+        </span>
+      </div>
+      <figcaption>Zoom with the buttons, by pinching, with Ctrl + scroll or by double-clicking (Shift + double-click zooms out). Drag to pan; the bar at the top shows the visible part of the 26 weeks. Hover, tap or use the arrow keys for values.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <details class="math">
+        <summary>Technical note: computation of the scalograms</summary>
+        <p>Minutes of study are counted in 5-minute intervals over 26 weeks. A Morlet wavelet transform is computed at 110 periods, evenly spaced on a logarithmic scale from 20 minutes to 8 weeks, using the FFT method of Torrence &amp; Compo (1998). For efficiency, each octave is computed on a downsampled copy of the signal with about eight samples per period. Each copy is low-pass filtered before downsampling to prevent aliasing: without the filter, a strong 12-hour rhythm sampled every 10.7 hours would produce a spurious band near 4 days.</p>
+        <p>Raw wavelet power is dominated by the length and intensity of individual sittings, which would obscure daily and weekly patterns. Power is therefore normalised twice: first by the local variance of the signal, so that quiet and busy weeks are comparable; then by the mean result for shuffled copies in which the same sittings are placed at random times. The result measures how much more rhythm is present at each period than would be expected by chance. With 26 weeks of data, periods longer than about two months lie mostly within the cone of influence.</p>
+      </details>
+
+      <h3>Disengagement and return</h3>
+      <p>A single row of the scalogram is the match score for that period over time. For the 1-day row this is the learner’s <strong>daily-rhythm strength</strong>, high while a routine is maintained and low when it breaks down. The figure compares two patterns in which the learner stops studying: a <strong>fading routine</strong> and a <strong>break and return</strong>.</p>
+    </article>
+
+    <figure class="fig wide" id="fig-leave">
+      <canvas class="cv tall-l" id="leave-canvas" role="img" aria-label="Daily and weekly rhythm strength over 26 weeks for the fading-routine and break-and-return patterns."></canvas>
+      <figcaption>Strength of the 1-day rhythm (solid) and the 1-week rhythm (dashed), above each learner’s study days (ticks). Both lines are averaged over a week. The <span class="sw wavelet">marker</span> shows when the daily rhythm first stays below 40% of its early level for three weeks. Each learner’s lines are scaled separately.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <p>The fading learner continues to log in until week 11, but the daily rhythm breaks down several weeks earlier as sessions become later and less frequent. Login counts do not show this, because irregular sessions still count as activity. Rhythm strength shows the routine deteriorating while the learner is still active.</p>
+      <p>In the break and return, both curves fall to zero in week 9 and remain there for six weeks. Before the break the weekly rhythm (dashed) is stronger and the daily rhythm is at about half its height. After the return the order reverses: the weekday-morning sessions make the daily rhythm stronger than at any earlier point, and the weekly rhythm declines. A measure based only on the weekly band would suggest the learner did not return; the full scalogram shows a complete return on a different schedule. This is the reason for examining all periods together.</p>
+
+      <h2 id="yours"><span class="num">7</span> Constructing a study pattern</h2>
+      <p>This section constructs a study pattern one time scale at a time, following the structure of the scalogram: a single day, a week, the full 26 weeks, and then the structure within a sitting. Each step adds one control, and a marker on the scalogram indicates the period it affects.</p>
+      <p>Changes carry forward from step to step; returning to an earlier step restores its state. All controls are available in the last step.</p>
+    </article>
+
+    <figure class="fig wide" id="fig-paint">
+      <ol class="stepper" id="paint-steps" aria-label="Steps">
+        <li><button type="button"><span class="n">1</span><span class="t">A day</span></button></li>
+        <li><button type="button"><span class="n">2</span><span class="t">A week</span></button></li>
+        <li><button type="button"><span class="n">3</span><span class="t">26 weeks</span></button></li>
+        <li><button type="button"><span class="n">4</span><span class="t">Two routines</span></button></li>
+        <li><button type="button"><span class="n">5</span><span class="t">Minutes</span></button></li>
+        <li><button type="button"><span class="n">6</span><span class="t">Loose timing</span></button></li>
+        <li><button type="button"><span class="n">7</span><span class="t">All controls</span></button></li>
+      </ol>
+      <div class="stage" aria-live="polite">
+        <p class="stage-head"><span id="paint-step-num">Step 1 of 7</span> <strong id="paint-step-title">A day</strong></p>
+        <p id="paint-step-text"></p>
+        <p class="stage-try"><span class="goal" id="paint-step-goal" role="img" aria-label="to do"></span><span><strong>Try:</strong> <span id="paint-step-try"></span></span> <button type="button" class="btn" id="paint-show">Show me</button></p>
+      </div>
+      <canvas class="cv" id="paint-canvas" tabindex="0" role="application" aria-label="Construct a study pattern."></canvas>
+      <div class="controls" data-from="5">
+        <label>Inside a sitting <select id="paint-style"><option value="whole">Continuous</option><option value="25-5">25 min on, 5 off</option><option value="10-10">10 min on, 10 off</option></select></label>
+        <label data-from="6">Timetable kept <select id="paint-loose"><option value="0">Exactly</option><option value="1">Roughly (about ±20 min, skips 1 in 10)</option><option value="2">Loosely (about ±1 hour, skips 1 in 4)</option></select></label>
+      </div>
+      <div class="controls" data-from="7">
+        <span class="seg" role="group" aria-label="Start from">
+          <button type="button" class="seg-btn" data-preset="evenings">Weekday evenings</button>
+          <button type="button" class="seg-btn" data-preset="weekends">Weekends</button>
+          <button type="button" class="seg-btn" data-preset="alternate">Every other week</button>
+          <button type="button" class="seg-btn" data-preset="cram">Monthly cram</button>
+          <button type="button" class="seg-btn" data-preset="break">Six-week break</button>
+          <button type="button" class="seg-btn" data-preset="switch">Switch routines</button>
+          <button type="button" class="seg-btn" data-preset="clear">Clear</button>
+        </span>
+      </div>
+      <canvas class="cv tall-l paint-scalo" id="paint-scalo" tabindex="0" role="img" aria-label="Activity and scalogram of the constructed pattern, from 20 minutes to 8 weeks."></canvas>
+      <div class="controls stage-nav">
+        <span class="seg" role="radiogroup" aria-label="Zoom">
+          <button type="button" class="seg-btn" role="radio" aria-checked="true" data-span="all">26 weeks</button>
+          <button type="button" class="seg-btn" role="radio" aria-checked="false" data-span="month">4 weeks</button>
+          <button type="button" class="seg-btn" role="radio" aria-checked="false" data-span="week">1 week</button>
+          <button type="button" class="seg-btn" role="radio" aria-checked="false" data-span="day">1 day</button>
+        </span>
+        <span class="nav-btns">
+          <button type="button" class="btn" id="paint-back">← Back</button>
+          <button type="button" class="btn" id="paint-next">Next</button>
+        </span>
+      </div>
+      <figcaption>Top: the pattern constructed so far. Bottom: its minutes of study and scalogram, computed and zoomed as for the eight patterns above. The marked row is the one relevant to the current step.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <h2 id="summary">Summary</h2>
+      <p>The page began with three kinds of learner: one who studies at the same time every week, one who stops for a month and then resumes, and one who disengages so gradually that the change is easy to miss. Each has a characteristic scalogram. A stable routine produces bands that persist from start to finish (regular practice). An absence produces a gap across every row, and a return may bring bands at different periods (break and return). Gradual disengagement appears as a 1-day band that fragments while activity continues (fading routine). The signatures of all eight patterns:</p>
+      <table class="sig">
+        <thead><tr><th scope="col">Pattern</th><th scope="col">Signature in the scalogram</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Regular practice</th><td>Spots at 30 minutes within each sitting; bands at 1 day, 1 week and 4 weeks throughout the course; a harmonic at 2 weeks.</td></tr>
+          <tr><th scope="row">Shift rota</th><td>A band at 2 weeks; a 1-day band interrupted every week; no band at short periods.</td></tr>
+          <tr><th scope="row">Changed routine</th><td>A 1-day band, with a harmonic at 12 hours, that ends in week 14 and is replaced by a 1-week band.</td></tr>
+          <tr><th scope="row">Growing interest</th><td>Scattered patches that become a strengthening 1-day band from about week 12.</td></tr>
+          <tr><th scope="row">Fading routine</th><td>A 1-day band that fragments from week 5 while activity continues until week 11.</td></tr>
+          <tr><th scope="row">Break and return</th><td>A six-week gap; bands at 1 hour and 1 week before it, a 1-day band after it.</td></tr>
+          <tr><th scope="row">Cramming</th><td>A band at 4 weeks; short-lived 1-day bands before each deadline.</td></tr>
+          <tr><th scope="row">Spaced review</th><td>A band at 4 weeks formed by streaks at the start of each unit; no persistent band at shorter periods.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Limitations</h2>
+      <ul>
+        <li><strong>Time and period resolution trade off.</strong> A wavelet cannot localise both time and period precisely. Long wavelets resolve long periods well but blur their timing, which is why vertical streaks widen towards the top.</li>
+        <li><strong>Values near the edges are uncertain.</strong> Values within the cone of influence are partly artefacts. For learners, this affects the first and last weeks most.</li>
+        <li><strong>The choice of wavelet matters.</strong> The Morlet wavelet suits oscillatory rhythms; other wavelets are better suited to abrupt changes.</li>
+        <li><strong>The learners are simulated.</strong> They were designed so that the patterns are clear. Real records are noisier, and conclusions about real learners require large samples and a careful definition of what constitutes a rhythm for each individual.</li>
+      </ul>
+
+      <h2>Further reading</h2>
+      <ul class="refs">
+        <li><a href="companion.html">Wavelets in the Accompanying Paper</a>. A companion page that follows the method of the accompanying paper, one step at a time.</li>
+        <li>Torrence, C. &amp; Compo, G. P. (1998). <em>A Practical Guide to Wavelet Analysis</em>. Bulletin of the American Meteorological Society. The method used here.</li>
+        <li>Jez Swanson, <a href="https://www.jezzamon.com/fourier/index.html">An Interactive Introduction to Fourier Transforms</a>.</li>
+        <li>Josh Comeau, <a href="https://pudding.cool/2018/02/waveforms/">Let’s Learn About Waveforms</a>, The Pudding.</li>
+        <li>Bartosz Ciechanowski, <a href="https://ciechanow.ski/sound/">Sound</a>.</li>
+      </ul>
+      <p class="colophon">Built with <a href="https://ptsjs.org/">Pts</a> and plain canvas. All computation runs in your browser.</p>
+    </article>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/pts@0.12.9/dist/pts.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
